@@ -1,0 +1,20 @@
+[package]
+name = "aimforge-arena"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+description = "AIMFORGE Phase-1 acceptance target: borderless fullscreen Win32 GDI arena that exposes the view-only camera memory contract"
+authors = ["Stefany (stefystars)"]
+publish = false
+
+[[bin]]
+name = "aimforge-arena"
+path = "src/main.rs"
+
+# No dependencies on purpose: std plus raw Win32 FFI only.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+strip = "symbols"

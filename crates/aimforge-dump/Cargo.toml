@@ -1,0 +1,15 @@
+[package]
+name = "aimforge-dump"
+version = "0.1.0"
+description = "Dump tool for AIMFORGE Arena: extracts the embedded field map and emits a manifest-format dump keyed by module hash"
+edition = "2021"
+
+[dependencies]
+serde_json = "1"
+aim-engine = { path = "../aim-engine" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
