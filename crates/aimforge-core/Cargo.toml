@@ -1,0 +1,37 @@
+[package]
+name = "aimforge-core"
+version = "0.1.0"
+description = "AIMFORGE headless backend: SQLite store, engine worker, hotkeys and dev tools over line-delimited JSON-RPC on stdio"
+authors = ["Stefany (stefystars)"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "aimforge_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "aimforge-core"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+aim-engine = { path = "../aim-engine" }
+
+# sqlite3.c is a 250k-line amalgamation; MSVC c1.dll (14.52) fails with D8050
+# when cc-rs passes `-Z7` debug records for it. Release already omits -Z7, so
+# disable debug info for this crate in dev/test profiles only.
+[profile.dev.package.libsqlite3-sys]
+debug = false
+
+[profile.test.package.libsqlite3-sys]
+debug = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
