@@ -1,0 +1,395 @@
+{
+  "startedAt": "2026-12-26T21:11:11.433Z",
+  "arena": {
+    "exe": "C:\\Users\\Administrator\\Documents\\Luna\\Projetos\\aimforge\\crates\\aimforge-arena\\target\\release\\aimforge-arena.exe",
+    "log": [
+      "[aimforge-arena] ready",
+      "[exit] code=null signal=SIGTERM"
+    ]
+  },
+  "core": {
+    "exe": "C:\\Users\\Administrator\\Documents\\Luna\\Projetos\\aimforge\\crates\\aimforge-core\\target\\release\\aimforge-core.exe",
+    "dataDir": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\aimforge-acceptance2-2026-12-26T21-11-11-096Z\\data"
+  },
+  "steps": {
+    "fresh": {
+      "games": 7,
+      "presets": 8,
+      "hasArena": true,
+      "arenaPreset": true,
+      "firstRunDone": false,
+      "language": "pt-BR",
+      "environment": "electron"
+    },
+    "settingsDefaults": {
+      "language": "pt-BR",
+      "startMinimized": false,
+      "holdAim": "mouse5",
+      "overlayToggle": "F9",
+      "defaultSink": "sendinput"
+    },
+    "localeSwitch": {
+      "firstRunDone": true,
+      "language": "en",
+      "activePresetId": "preset_arena_default"
+    },
+    "startMinimizedOn": {
+      "language": "pt-BR",
+      "startMinimized": true
+    },
+    "addGame": {
+      "catalogId": "custom_arena_custom",
+      "catalogBuild": "2.4.1-beta",
+      "presetId": "preset_1a2b4317b7f0000",
+      "presetBuild": "2.4.1-beta",
+      "signatureHealth": "unknown",
+      "presetCount": 1,
+      "hasEmptySigset": true
+    },
+    "repair": {
+      "pattern": "41 46 4C 4F 43 41 4C 31",
+      "reads": [
+        {
+          "ok": true,
+          "matchCount": 1,
+          "resolvedHex": "0x7FF74A5B95A0",
+          "tookMs": 8.465300000000001,
+          "error": null
+        },
+        {
+          "ok": true,
+          "matchCount": 1,
+          "resolvedHex": "0x7FF74A5B95A0",
+          "tookMs": 8.221400000000001,
+          "error": null
+        },
+        {
+          "ok": true,
+          "matchCount": 1,
+          "resolvedHex": "0x7FF74A5B95A0",
+          "tookMs": 9.8125,
+          "error": null
+        }
+      ]
+    },
+    "nativeRepair": {
+      "pattern": "41 46 45 4C 49 53 54 31",
+      "reads": [
+        {
+          "ok": true,
+          "matchCount": 1,
+          "resolvedHex": "0x7FF74A5B9588",
+          "error": null
+        },
+        {
+          "ok": true,
+          "matchCount": 1,
+          "resolvedHex": "0x7FF74A5B9588",
+          "error": null
+        },
+        {
+          "ok": true,
+          "matchCount": 1,
+          "resolvedHex": "0x7FF74A5B9588",
+          "error": null
+        }
+      ]
+    },
+    "attach": {
+      "ok": true,
+      "verifyOk": true,
+      "firstFault": null
+    },
+    "start": {
+      "ok": true,
+      "error": null,
+      "sessionId": "ses_1a2b4317e4c0001"
+    },
+    "stop": {
+      "ok": true,
+      "error": null
+    },
+    "session": {
+      "id": "ses_1a2b4317e4c0001",
+      "presetName": "AIMFORGE Arena · Default",
+      "status": "completed",
+      "targetLocks": 14,
+      "durationMs": 3110
+    },
+    "persisted": {
+      "firstRunDone": true,
+      "language": "pt-BR",
+      "activePresetId": "preset_arena_default",
+      "startMinimized": false,
+      "catalogHasCustom": true,
+      "presetHasCustomDraft": true,
+      "sessionPresent": true
+    }
+  },
+  "samples": [
+    {
+      "tick": 0,
+      "running": true,
+      "targets": 0,
+      "boxes": 0,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 0
+    },
+    {
+      "tick": 7,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 2
+    },
+    {
+      "tick": 15,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 3
+    },
+    {
+      "tick": 21,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 7
+    },
+    {
+      "tick": 29,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 15
+    },
+    {
+      "tick": 35,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 21
+    },
+    {
+      "tick": 41,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 27
+    },
+    {
+      "tick": 49,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 35
+    },
+    {
+      "tick": 55,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 60,
+      "readErrors": 0,
+      "sentPackets": 41
+    },
+    {
+      "tick": 63,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 49
+    },
+    {
+      "tick": 69,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 55
+    },
+    {
+      "tick": 77,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 63
+    },
+    {
+      "tick": 83,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 69
+    },
+    {
+      "tick": 91,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 77
+    },
+    {
+      "tick": 97,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 83
+    },
+    {
+      "tick": 105,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 91
+    },
+    {
+      "tick": 111,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56.8,
+      "readErrors": 0,
+      "sentPackets": 97
+    },
+    {
+      "tick": 119,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 105
+    },
+    {
+      "tick": 125,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 111
+    },
+    {
+      "tick": 133,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 115
+    },
+    {
+      "tick": 139,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 116
+    },
+    {
+      "tick": 147,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 121
+    },
+    {
+      "tick": 153,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 127
+    },
+    {
+      "tick": 161,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 132
+    },
+    {
+      "tick": 167,
+      "running": true,
+      "targets": 8,
+      "boxes": 8,
+      "tickHz": 56,
+      "readErrors": 0,
+      "sentPackets": 133
+    }
+  ],
+  "checks": {
+    "arenaReady": true,
+    "seedsFresh": true,
+    "firstRunFlagFresh": true,
+    "languageDefaultPtBr": true,
+    "startMinimizedDefaultFalse": true,
+    "holdAimAndOverlayDefaults": true,
+    "onboardingFlagPersists": true,
+    "languageSwitchesToEn": true,
+    "languageSwitchesBackToPtBr": true,
+    "startMinimizedPersists": true,
+    "addGameWithBuild": true,
+    "repairStable3x": true,
+    "nativeRepairStable3x": true,
+    "attachOk": true,
+    "startOk": true,
+    "telemetryFlowing": true,
+    "readErrorsZero": true,
+    "tickRate": true,
+    "stopOk": true,
+    "sessionRecorded": true,
+    "persistedAcrossRestart": true,
+    "coreAliveOnRestart": true
+  },
+  "ok": true,
+  "metrics": {
+    "samples": 24,
+    "tickHzMedian": 56.8,
+    "maxReadErrors": 0,
+    "finalSentPackets": 134,
+    "repairAddress": "0x7FF74A5B95A0",
+    "nativeAddress": "0x7FF74A5B9588"
+  },
+  "finishedAt": "2026-12-26T21:11:15.672Z",
+  "coreStderr": "[aimforge-core] ready — data dir C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\aimforge-acceptance2-2026-12-26T21-11-11-096Z\\data, pid 13324\n[aimforge-core] stdin closed — shutting down\n[aimforge-core] ready — data dir C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\aimforge-acceptance2-2026-12-26T21-11-11-096Z\\data, pid 10452\n[aimforge-core] stdin closed — shutting down\n",
+  "arenaLog": [
+    "[aimforge-arena] ready",
+    "[exit] code=null signal=SIGTERM"
+  ]
+}
