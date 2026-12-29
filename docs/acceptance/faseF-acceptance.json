@@ -1,0 +1,58 @@
+{
+  "phase": "F",
+  "executedAt": "2026-12-29T17:33Z",
+  "tz": "America/Sao_Paulo",
+  "target": "aimforge-arena.exe",
+  "dumper": "aimforge-dump.exe",
+  "result": "PASS",
+  "tests": [
+    {
+      "id": "F1",
+      "name": "f1_manifest_hit_skips_dumper",
+      "state": "green",
+      "source": "manifest",
+      "manifestFetches": 1,
+      "dumperStep": "absent",
+      "cache": "Valid(source=manifest)"
+    },
+    {
+      "id": "F2",
+      "name": "f2_dumper_downloaded_checked_and_run",
+      "state": "green",
+      "source": "dump",
+      "fetches": 2,
+      "installed": "aimforge-dump.exe bytes identical"
+    },
+    {
+      "id": "F3",
+      "name": "f3_checksum_mismatch_retries_then_fails",
+      "wrongSha": "Err cites checksum + retry note, nothing installed",
+      "correctSha": "Ok, bytes equal"
+    },
+    {
+      "id": "F4",
+      "name": "f4_second_apply_hits_cache_without_refetch",
+      "first": "source=manifest, fetches=1",
+      "second": "source=cache, fetches still 1"
+    },
+    {
+      "id": "F5",
+      "name": "f5_offline_falls_back_to_local_dumper",
+      "state": "green",
+      "source": "dump",
+      "manifestoStep": "offline"
+    },
+    {
+      "id": "F6",
+      "name": "f6_three_consecutive_attaches",
+      "cycles": 3,
+      "all": "attach ok=true, detach ok=true"
+    }
+  ],
+  "suites": {
+    "core": "39/39 (33 unit + 6 acceptance F)",
+    "engine": "all suites ok",
+    "arena": "26/26",
+    "frontend": "typecheck clean, vitest 78/78"
+  }
+}
