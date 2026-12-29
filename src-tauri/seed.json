@@ -1,0 +1,1442 @@
+{
+  "generatedAt": "2026-12-26T20:50:16.708Z",
+  "catalog": [
+    {
+      "id": "arena",
+      "title": "AIMFORGE Arena",
+      "subtitle": "Local fullscreen target with live memory entities",
+      "studio": "Aimforge Labs",
+      "year": 2026,
+      "process": "aimforge-arena.exe",
+      "module": "aimforge-arena.exe",
+      "mode": "mem",
+      "anticheat": "None · local test",
+      "build": "1.0.0",
+      "cover": "range9",
+      "tags": [
+        "Arena",
+        "Local",
+        "Acceptance"
+      ],
+      "signatureHealth": "ok",
+      "signatureNote": null,
+      "simulated": false,
+      "lastVerifiedAt": "2026-12-26T20:49:16.706Z",
+      "presetCount": 1
+    },
+    {
+      "id": "range9",
+      "title": "Range 9",
+      "subtitle": "Aimforge training range — live simulation",
+      "studio": "Aimforge Labs",
+      "year": 2026,
+      "process": "range9.exe",
+      "module": "range9.exe",
+      "mode": "mem",
+      "anticheat": "None · simulated",
+      "build": "1.0.0-sim",
+      "cover": "range9",
+      "tags": [
+        "Sandbox",
+        "Simulated",
+        "Read-only"
+      ],
+      "signatureHealth": "ok",
+      "signatureNote": null,
+      "simulated": true,
+      "lastVerifiedAt": "2026-12-26T20:38:16.706Z",
+      "presetCount": 1
+    },
+    {
+      "id": "kestrel",
+      "title": "Kestrel Protocol",
+      "subtitle": "Tactical extraction shooter",
+      "studio": "Halberd Works",
+      "year": 2026,
+      "process": "KestrelClient-Win64-Shipping.exe",
+      "module": "KestrelClient-Win64-Shipping.exe",
+      "mode": "mem",
+      "anticheat": "EAC",
+      "build": "2.4.1",
+      "cover": "kestrel",
+      "tags": [
+        "Extraction",
+        "FPS",
+        "DX12"
+      ],
+      "signatureHealth": "ok",
+      "signatureNote": null,
+      "simulated": false,
+      "lastVerifiedAt": "2026-12-26T18:50:16.706Z",
+      "presetCount": 2
+    },
+    {
+      "id": "hollow",
+      "title": "Hollow Vector",
+      "subtitle": "Movement-led arena FPS",
+      "studio": "Nullpoint Interactive",
+      "year": 2025,
+      "process": "HollowVector.exe",
+      "module": "HollowVector.exe",
+      "mode": "hybrid",
+      "anticheat": "BattlEye",
+      "build": "1.8.3",
+      "cover": "hollow",
+      "tags": [
+        "Arena",
+        "FPS",
+        "Hybrid"
+      ],
+      "signatureHealth": "ok",
+      "signatureNote": null,
+      "simulated": false,
+      "lastVerifiedAt": "2026-12-25T20:50:16.706Z",
+      "presetCount": 1
+    },
+    {
+      "id": "onyx",
+      "title": "Onyx Division",
+      "subtitle": "Squad extraction on a fractured coast",
+      "studio": "Cinderpeak",
+      "year": 2026,
+      "process": "OnyxDivision.exe",
+      "module": "OnyxDivision.exe",
+      "mode": "mem",
+      "anticheat": "Ricochet",
+      "build": "3.1.0",
+      "cover": "onyx",
+      "tags": [
+        "Extraction",
+        "Squad",
+        "FPS"
+      ],
+      "signatureHealth": "degraded",
+      "signatureNote": "2 of 3 signatures matched on build 3.1.0 — view_matrix shifted 0x38, re-verify",
+      "simulated": false,
+      "lastVerifiedAt": "2026-12-23T20:50:16.706Z",
+      "presetCount": 1
+    },
+    {
+      "id": "nightfall",
+      "title": "Nightfall 2088",
+      "subtitle": "Neon battle royale at the edge of orbit",
+      "studio": "Static Monsoon",
+      "year": 2025,
+      "process": "Nightfall2088.exe",
+      "module": "Nightfall2088.exe",
+      "mode": "cv",
+      "anticheat": "None",
+      "build": "0.9.7",
+      "cover": "nightfall",
+      "tags": [
+        "Battle royale",
+        "CV only",
+        "ONNX"
+      ],
+      "signatureHealth": "ok",
+      "signatureNote": "CV provider — memory path is never touched.",
+      "simulated": false,
+      "lastVerifiedAt": "2026-12-26T15:50:16.706Z",
+      "presetCount": 1
+    },
+    {
+      "id": "steel",
+      "title": "Steel Requiem",
+      "subtitle": "Mech arena warfare",
+      "studio": "Iron Hymn",
+      "year": 2024,
+      "process": "SteelRequiem-Win64-Shipping.exe",
+      "module": "SteelRequiem-Win64-Shipping.exe",
+      "mode": "mem",
+      "anticheat": "Vanguard",
+      "build": "5.2.0",
+      "cover": "steel",
+      "tags": [
+        "Mech",
+        "Arena",
+        "FPS"
+      ],
+      "signatureHealth": "broken",
+      "signatureNote": "entity_list signature not found on build 5.2.0 — new anchor needed",
+      "simulated": false,
+      "lastVerifiedAt": "2026-12-20T20:50:16.706Z",
+      "presetCount": 1
+    }
+  ],
+  "presets": [
+    {
+      "schemaVersion": 1,
+      "id": "preset_range9_default",
+      "gameId": "range9",
+      "name": "Range 9 · Default",
+      "game": "Range 9",
+      "build": "1.0.0-sim",
+      "provider": "mem",
+      "process": "range9.exe",
+      "module": "range9.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list",
+          "pattern": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 12",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player",
+          "pattern": "48 8B 0D ?? ?? ?? ?? 4C 8B C1 48 85 C9",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix",
+          "pattern": "48 8D 15 ?? ?? ?? ?? F3 0F 10 02",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 0,
+          "steps": []
+        }
+      ],
+      "layout": {
+        "stride": 448,
+        "health": 0,
+        "team": 4,
+        "spotted": 8,
+        "bonematrix": 16,
+        "boneStride": 48,
+        "entityCount": 24
+      },
+      "bones": [
+        {
+          "name": "pelvis",
+          "index": 0
+        },
+        {
+          "name": "chest",
+          "index": 4
+        },
+        {
+          "name": "neck",
+          "index": 5
+        },
+        {
+          "name": "head",
+          "index": 6
+        },
+        {
+          "name": "feet",
+          "index": 15
+        }
+      ],
+      "aim": {
+        "smoothing": 0.35,
+        "deadzonePx": 3,
+        "fovPx": 240,
+        "maxStep": 28,
+        "predictMs": 40,
+        "bone": "head"
+      },
+      "output": {
+        "sink": "virtual",
+        "port": "",
+        "hz": 60
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_arena_default",
+      "gameId": "arena",
+      "name": "AIMFORGE Arena · Default",
+      "game": "AIMFORGE Arena",
+      "build": "1.0.0",
+      "provider": "mem",
+      "process": "aimforge-arena.exe",
+      "module": "aimforge-arena.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list slot (AFELIST1)",
+          "pattern": "41 46 45 4C 49 53 54 31",
+          "kind": "direct",
+          "xrefOffset": null,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player slot (AFLOCAL1)",
+          "pattern": "41 46 4C 4F 43 41 4C 31",
+          "kind": "direct",
+          "xrefOffset": null,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix slot (AFVIEW01)",
+          "pattern": "41 46 56 49 45 57 30 31",
+          "kind": "direct",
+          "xrefOffset": null,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 16,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 16,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 16,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "stride": 512,
+        "health": 0,
+        "team": 4,
+        "spotted": 8,
+        "bonematrix": 16,
+        "boneStride": 48,
+        "entityCount": 10
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 6
+        },
+        {
+          "name": "feet",
+          "index": 15
+        }
+      ],
+      "aim": {
+        "smoothing": 0.35,
+        "deadzonePx": 3,
+        "fovPx": 300,
+        "maxStep": 40,
+        "predictMs": 30,
+        "bone": "head",
+        "fovYDeg": 60
+      },
+      "output": {
+        "sink": "sendinput",
+        "port": "",
+        "hz": 60
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-16T21:50:16.706Z",
+      "updatedAt": "2026-12-26T08:50:16.706Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_kestrel_head",
+      "gameId": "kestrel",
+      "name": "Kestrel · Head / 1440p",
+      "game": "Kestrel Protocol",
+      "build": "2.4.1",
+      "provider": "mem",
+      "process": "KestrelClient-Win64-Shipping.exe",
+      "module": "KestrelClient-Win64-Shipping.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list",
+          "pattern": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 1A 49 8B D6",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player",
+          "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0F 4C 8B C1",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix",
+          "pattern": "48 8D 15 ?? ?? ?? ?? F3 0F 10 02 0F 28 C8",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 32,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 64,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 0,
+          "steps": []
+        }
+      ],
+      "layout": {
+        "stride": 416,
+        "health": 52,
+        "team": 696,
+        "spotted": 736,
+        "bonematrix": 464,
+        "boneStride": 48,
+        "entityCount": 64
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 8
+        },
+        {
+          "name": "neck",
+          "index": 7
+        },
+        {
+          "name": "chest",
+          "index": 6
+        },
+        {
+          "name": "pelvis",
+          "index": 2
+        }
+      ],
+      "aim": {
+        "smoothing": 0.32,
+        "deadzonePx": 2.5,
+        "fovPx": 180,
+        "maxStep": 26,
+        "predictMs": 35,
+        "bone": "head"
+      },
+      "output": {
+        "sink": "sendinput",
+        "port": "",
+        "hz": 125
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-16T22:50:16.706Z",
+      "updatedAt": "2026-12-26T02:50:16.706Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_kestrel_chest",
+      "gameId": "kestrel",
+      "name": "Kestrel · Chest / 1080p",
+      "game": "Kestrel Protocol",
+      "build": "2.4.1",
+      "provider": "mem",
+      "process": "KestrelClient-Win64-Shipping.exe",
+      "module": "KestrelClient-Win64-Shipping.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list",
+          "pattern": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 1A 49 8B D6",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player",
+          "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0F 4C 8B C1",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix",
+          "pattern": "48 8D 15 ?? ?? ?? ?? F3 0F 10 02 0F 28 C8",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 32,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 64,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 0,
+          "steps": []
+        }
+      ],
+      "layout": {
+        "stride": 416,
+        "health": 52,
+        "team": 696,
+        "spotted": 736,
+        "bonematrix": 464,
+        "boneStride": 48,
+        "entityCount": 64
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 8
+        },
+        {
+          "name": "neck",
+          "index": 7
+        },
+        {
+          "name": "chest",
+          "index": 6
+        },
+        {
+          "name": "pelvis",
+          "index": 2
+        }
+      ],
+      "aim": {
+        "smoothing": 0.46,
+        "deadzonePx": 4,
+        "fovPx": 260,
+        "maxStep": 20,
+        "predictMs": 20,
+        "bone": "chest"
+      },
+      "output": {
+        "sink": "udp",
+        "port": "127.0.0.1:27015",
+        "hz": 250
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-16T23:50:16.706Z",
+      "updatedAt": "2026-12-25T20:50:16.706Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_hollow_arena",
+      "gameId": "hollow",
+      "name": "Hollow Vector · Arena",
+      "game": "Hollow Vector",
+      "build": "1.8.3",
+      "provider": "hybrid",
+      "process": "HollowVector.exe",
+      "module": "HollowVector.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list",
+          "pattern": "4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 21 49 8B 00",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player",
+          "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0F 4C 8B C1",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix",
+          "pattern": "48 8D 15 ?? ?? ?? ?? F3 0F 10 02 0F 28 C8",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 8,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 24,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 0,
+          "steps": []
+        }
+      ],
+      "layout": {
+        "stride": 320,
+        "health": 24,
+        "team": 36,
+        "spotted": 48,
+        "bonematrix": 136,
+        "boneStride": 48,
+        "entityCount": 48
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 8
+        },
+        {
+          "name": "neck",
+          "index": 7
+        },
+        {
+          "name": "chest",
+          "index": 6
+        },
+        {
+          "name": "pelvis",
+          "index": 2
+        }
+      ],
+      "aim": {
+        "smoothing": 0.42,
+        "deadzonePx": 3,
+        "fovPx": 220,
+        "maxStep": 22,
+        "predictMs": 25,
+        "bone": "neck"
+      },
+      "output": {
+        "sink": "sendinput",
+        "port": "",
+        "hz": 125
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-17T00:50:16.706Z",
+      "updatedAt": "2026-12-25T14:50:16.706Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_onyx_long",
+      "gameId": "onyx",
+      "name": "Onyx · Long range",
+      "game": "Onyx Division",
+      "build": "3.1.0",
+      "provider": "mem",
+      "process": "OnyxDivision.exe",
+      "module": "OnyxDivision.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list",
+          "pattern": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 1A 48 8B 0D",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player",
+          "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0F 4C 8B C1",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix",
+          "pattern": "48 8D 15 ?? ?? ?? ?? F3 0F 10 02 0F 28 C8",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 16,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 48,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 0,
+          "steps": []
+        }
+      ],
+      "layout": {
+        "stride": 544,
+        "health": 72,
+        "team": 500,
+        "spotted": 528,
+        "bonematrix": 336,
+        "boneStride": 48,
+        "entityCount": 64
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 8
+        },
+        {
+          "name": "neck",
+          "index": 7
+        },
+        {
+          "name": "chest",
+          "index": 6
+        },
+        {
+          "name": "pelvis",
+          "index": 2
+        }
+      ],
+      "aim": {
+        "smoothing": 0.5,
+        "deadzonePx": 2,
+        "fovPx": 140,
+        "maxStep": 18,
+        "predictMs": 60,
+        "bone": "head"
+      },
+      "output": {
+        "sink": "sendinput",
+        "port": "",
+        "hz": 250
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-17T01:50:16.706Z",
+      "updatedAt": "2026-12-25T08:50:16.706Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_nightfall_cv",
+      "gameId": "nightfall",
+      "name": "Nightfall · ONNX detector",
+      "game": "Nightfall 2088",
+      "build": "0.9.7",
+      "provider": "cv",
+      "process": "Nightfall2088.exe",
+      "module": "Nightfall2088.exe",
+      "sigset": [],
+      "chains": [],
+      "layout": {
+        "stride": 256,
+        "health": 0,
+        "team": 4,
+        "spotted": 8,
+        "bonematrix": 16,
+        "boneStride": 48,
+        "entityCount": 1
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 6
+        }
+      ],
+      "aim": {
+        "smoothing": 0.3,
+        "deadzonePx": 6,
+        "fovPx": 300,
+        "maxStep": 24,
+        "predictMs": 50,
+        "bone": "head"
+      },
+      "output": {
+        "sink": "udp",
+        "port": "127.0.0.1:27015",
+        "hz": 60
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-17T02:50:16.706Z",
+      "updatedAt": "2026-12-25T02:50:16.706Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "preset_steel_core",
+      "gameId": "steel",
+      "name": "Steel · Core / 1080p",
+      "game": "Steel Requiem",
+      "build": "5.2.0",
+      "provider": "mem",
+      "process": "SteelRequiem-Win64-Shipping.exe",
+      "module": "SteelRequiem-Win64-Shipping.exe",
+      "sigset": [
+        {
+          "id": "sig_entity_list",
+          "label": "Entity list",
+          "pattern": "40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 12",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_local_player",
+          "label": "Local player",
+          "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0F 4C 8B C1",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        },
+        {
+          "id": "sig_view_matrix",
+          "label": "View matrix",
+          "pattern": "48 8D 15 ?? ?? ?? ?? F3 0F 10 02 0F 28 C8",
+          "kind": "rip32",
+          "xrefOffset": 3,
+          "addend": 0
+        }
+      ],
+      "chains": [
+        {
+          "id": "entity-list",
+          "role": "entityList",
+          "label": "Entity list",
+          "signatureId": "sig_entity_list",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 40,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "local-player",
+          "role": "localPlayer",
+          "label": "Local player",
+          "signatureId": "sig_local_player",
+          "baseOffset": 0,
+          "steps": [
+            {
+              "offset": 0,
+              "deref": true
+            },
+            {
+              "offset": 80,
+              "deref": false
+            }
+          ]
+        },
+        {
+          "id": "view-matrix",
+          "role": "viewMatrix",
+          "label": "View matrix",
+          "signatureId": "sig_view_matrix",
+          "baseOffset": 0,
+          "steps": []
+        }
+      ],
+      "layout": {
+        "stride": 608,
+        "health": 32,
+        "team": 720,
+        "spotted": 752,
+        "bonematrix": 424,
+        "boneStride": 48,
+        "entityCount": 40
+      },
+      "bones": [
+        {
+          "name": "head",
+          "index": 8
+        },
+        {
+          "name": "neck",
+          "index": 7
+        },
+        {
+          "name": "chest",
+          "index": 6
+        },
+        {
+          "name": "pelvis",
+          "index": 2
+        }
+      ],
+      "aim": {
+        "smoothing": 0.4,
+        "deadzonePx": 4,
+        "fovPx": 200,
+        "maxStep": 20,
+        "predictMs": 20,
+        "bone": "chest"
+      },
+      "output": {
+        "sink": "sendinput",
+        "port": "",
+        "hz": 125
+      },
+      "hotkeys": {
+        "toggle": "F6",
+        "panic": "F8",
+        "cycleBone": "F7"
+      },
+      "createdAt": "2026-11-17T03:50:16.706Z",
+      "updatedAt": "2026-12-24T20:50:16.706Z"
+    }
+  ],
+  "settings": {
+    "schemaVersion": 1,
+    "firstRunDone": false,
+    "onboardedAt": null,
+    "activeGameId": null,
+    "activePresetId": null,
+    "reduceMotion": "system",
+    "density": "comfortable",
+    "showHotkeyHints": true,
+    "globalHotkeysEnabled": true,
+    "hotkeys": {
+      "toggle": "F6",
+      "panic": "F8",
+      "cycleBone": "F7",
+      "holdAim": "mouse5",
+      "overlayToggle": "F9"
+    },
+    "defaultSink": "sendinput",
+    "defaultPort": "",
+    "defaultHz": 125,
+    "cvModelPath": "",
+    "cvConfidence": 0.45,
+    "sessionRetention": 50
+  },
+  "sessions": [
+    {
+      "summary": {
+        "id": "ses_demo_range_01",
+        "presetId": "preset_range9_default",
+        "presetName": "Range 9 · Default",
+        "gameId": "range9",
+        "gameTitle": "Range 9",
+        "provider": "mem",
+        "sink": "virtual",
+        "status": "completed",
+        "startedAt": "2026-12-26T20:16:16.709Z",
+        "endedAt": "2026-12-26T20:16:59.509Z",
+        "durationMs": 42800,
+        "ticks": 2568,
+        "targetLocks": 17,
+        "droppedFrames": 0,
+        "readErrors": 0,
+        "signaturesOk": 3,
+        "signaturesTotal": 3,
+        "avgTickMs": 0.19,
+        "p95TickMs": 0.44
+      },
+      "logs": [
+        {
+          "id": 1,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:16.709Z",
+          "kind": "lifecycle",
+          "level": "info",
+          "message": "Session started — Range 9 · Default @ 60 Hz, sink virtual",
+          "detail": "preset preset_range9_default · build 1.0.0-sim"
+        },
+        {
+          "id": 2,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:16.713Z",
+          "kind": "signature",
+          "level": "ok",
+          "message": "Resolved 3/3 signatures in module 'range9.exe'",
+          "detail": "sig_entity_list → 0x00007FF610005000 · sig_local_player → 0x00007FF610005100 · sig_view_matrix → 0x00007FF610006000"
+        },
+        {
+          "id": 3,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:16.715Z",
+          "kind": "chain",
+          "level": "ok",
+          "message": "Resolved entityList, localPlayer and viewMatrix chains",
+          "detail": "range checks passed before every dereference"
+        },
+        {
+          "id": 4,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:17.529Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #14 acquired — 96 px from crosshair, hp 78",
+          "detail": "depth 612 · team 1"
+        },
+        {
+          "id": 5,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:20.569Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #7 acquired — 61 px from crosshair, hp 66",
+          "detail": "depth 845 · team 1"
+        },
+        {
+          "id": 6,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:24.119Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #19 acquired — 138 px from crosshair, hp 92",
+          "detail": "depth 1108 · team 1"
+        },
+        {
+          "id": 7,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:29.929Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #2 acquired — 58 px from crosshair, hp 71",
+          "detail": "depth 934 · team 1"
+        },
+        {
+          "id": 8,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:36.579Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #14 acquired — 88 px from crosshair, hp 78",
+          "detail": "depth 803 · team 1"
+        },
+        {
+          "id": 9,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:43.119Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #9 acquired — 121 px from crosshair, hp 55",
+          "detail": "depth 1264 · team 1"
+        },
+        {
+          "id": 10,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:50.499Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #7 acquired — 73 px from crosshair, hp 66",
+          "detail": "depth 691 · team 1"
+        },
+        {
+          "id": 11,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:59.409Z",
+          "kind": "sink",
+          "level": "info",
+          "message": "Virtual sink flushed 1 842 deltas — no packet loss",
+          "detail": "max step 28.0 px · 60 Hz"
+        },
+        {
+          "id": 12,
+          "sessionId": "ses_demo_range_01",
+          "ts": "2026-12-26T20:16:59.509Z",
+          "kind": "lifecycle",
+          "level": "ok",
+          "message": "Run stopped — 2568 ticks, 17 target locks, 42.8s uptime",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "summary": {
+        "id": "ses_demo_onyx_02",
+        "presetId": "preset_onyx_long",
+        "presetName": "Onyx · Long range",
+        "gameId": "onyx",
+        "gameTitle": "Onyx Division",
+        "provider": "mem",
+        "sink": "sendinput",
+        "status": "failed",
+        "startedAt": "2026-12-24T17:50:16.709Z",
+        "endedAt": "2026-12-24T17:50:26.349Z",
+        "durationMs": 9640,
+        "ticks": 212,
+        "targetLocks": 0,
+        "droppedFrames": 2,
+        "readErrors": 3,
+        "signaturesOk": 2,
+        "signaturesTotal": 3,
+        "avgTickMs": 0.31,
+        "p95TickMs": 1.82
+      },
+      "logs": [
+        {
+          "id": 1,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.709Z",
+          "kind": "lifecycle",
+          "level": "info",
+          "message": "Session started — Onyx · Long range @ 250 Hz, sink sendinput",
+          "detail": "preset preset_onyx_long · build 3.1.0"
+        },
+        {
+          "id": 2,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.712Z",
+          "kind": "signature",
+          "level": "ok",
+          "message": "Resolved 'Entity list' (sig_entity_list) → 0x00007FF6A412A8C0",
+          "detail": "1 match · disp -0x1A2F40"
+        },
+        {
+          "id": 3,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.712Z",
+          "kind": "signature",
+          "level": "ok",
+          "message": "Resolved 'Local player' (sig_local_player) → 0x00007FF6A412B4E0",
+          "detail": "1 match · disp -0x1A2F20"
+        },
+        {
+          "id": 4,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.713Z",
+          "kind": "signature",
+          "level": "error",
+          "message": "signature 'View matrix' (sig_view_matrix) not found in module 'OnyxDivision.exe'",
+          "detail": "pattern 48 8D 15 ?? ?? ?? ?? F3 0F 10 02 0F 28 C8 · build 3.1.0 · last known match was 0x38 bytes earlier"
+        },
+        {
+          "id": 5,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.713Z",
+          "kind": "chain",
+          "level": "error",
+          "message": "chain 'View matrix' aborted — signature sig_view_matrix is broken",
+          "detail": "failing at resolve stage"
+        },
+        {
+          "id": 6,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.714Z",
+          "kind": "lifecycle",
+          "level": "error",
+          "message": "Preset binding failed — engine marked signature_broken; no aim ticks were produced",
+          "detail": null
+        },
+        {
+          "id": 7,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.799Z",
+          "kind": "dropped_frame",
+          "level": "warn",
+          "message": "Frame budget exceeded — tick took 4.71 ms against a 4.00 ms budget",
+          "detail": "tick 18"
+        },
+        {
+          "id": 8,
+          "sessionId": "ses_demo_onyx_02",
+          "ts": "2026-12-24T17:50:16.889Z",
+          "kind": "read_error",
+          "level": "warn",
+          "message": "ReadProcessMemory failed at 0x0000000000000018 (8 bytes) — attempted dereference of a null pointer",
+          "detail": "chain 'Entity list' step 2 · error 299"
+        }
+      ]
+    },
+    {
+      "summary": {
+        "id": "ses_demo_kestrel_03",
+        "presetId": "preset_kestrel_head",
+        "presetName": "Kestrel · Head / 1440p",
+        "gameId": "kestrel",
+        "gameTitle": "Kestrel Protocol",
+        "provider": "mem",
+        "sink": "sendinput",
+        "status": "completed",
+        "startedAt": "2026-12-21T13:50:16.709Z",
+        "endedAt": "2026-12-21T13:53:23.109Z",
+        "durationMs": 186400,
+        "ticks": 23300,
+        "targetLocks": 41,
+        "droppedFrames": 3,
+        "readErrors": 0,
+        "signaturesOk": 3,
+        "signaturesTotal": 3,
+        "avgTickMs": 0.24,
+        "p95TickMs": 0.67
+      },
+      "logs": [
+        {
+          "id": 1,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:50:16.709Z",
+          "kind": "lifecycle",
+          "level": "info",
+          "message": "Session started — Kestrel · Head / 1440p @ 125 Hz, sink sendinput",
+          "detail": "preset preset_kestrel_head · build 2.4.1"
+        },
+        {
+          "id": 2,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:50:16.715Z",
+          "kind": "signature",
+          "level": "ok",
+          "message": "Resolved 3/3 signatures in module 'KestrelClient-Win64-Shipping.exe'",
+          "detail": "sig_entity_list → 0x00007FF71C0A9F30 · sig_local_player → 0x00007FF71C0AB110 · sig_view_matrix → 0x00007FF71C0AC380"
+        },
+        {
+          "id": 3,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:50:16.716Z",
+          "kind": "chain",
+          "level": "ok",
+          "message": "Resolved entityList, localPlayer and viewMatrix chains",
+          "detail": "+0x20 entity list · +0x40 local player"
+        },
+        {
+          "id": 4,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:50:17.909Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #118 acquired — 74 px from crosshair, hp 100",
+          "detail": "depth 2 418 · team 1"
+        },
+        {
+          "id": 5,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:50:26.529Z",
+          "kind": "dropped_frame",
+          "level": "warn",
+          "message": "Frame budget exceeded — tick took 5.02 ms against an 8.00 ms budget",
+          "detail": "tick 1222 · OS scheduling jitter"
+        },
+        {
+          "id": 6,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:51:07.949Z",
+          "kind": "target",
+          "level": "info",
+          "message": "Target #203 acquired — 52 px from crosshair, hp 87",
+          "detail": "depth 1 902 · team 1"
+        },
+        {
+          "id": 7,
+          "sessionId": "ses_demo_kestrel_03",
+          "ts": "2026-12-21T13:53:25.109Z",
+          "kind": "lifecycle",
+          "level": "ok",
+          "message": "Run stopped — 23 300 ticks, 41 target locks, 3 dropped frames",
+          "detail": null
+        }
+      ]
+    }
+  ]
+}
