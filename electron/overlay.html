@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>AIMFORGE Overlay</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        pointer-events: none;
+        user-select: none;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="layer"></canvas>
+    <script>
+      (() => {
+        "use strict";
+        const canvas = document.getElementById("layer");
+        const ctx = canvas.getContext("2d");
+        let dpr = 1;
+        let width = 0;
+        let height = 0;
+        let last = null;
+
+        function resize() {
+          dpr = window.devicePixelRatio || 1;
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.max(1, Math.round(width * dpr));
+          canvas.height = Math.max(1, Math.round(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (last) draw(last);
+        }
+
+        // Aim telemetry coordinates are relative to the screen centre in CSS
+        // pixels; the arena is fullscreen borderless on the primary display,
+        // so the overlay window matches the game's coordinate space 1:1.
+        function draw(telemetry) {
+          last = telemetry;
+          ctx.clearRect(0, 0, width, height);
+          if (!telemetry || !telemetry.running) return;
+          const cx = width / 2;
+          const cy = height / 2;
+          const targets = Array.isArray(telemetry.targets) ? telemetry.targets : [];
+          const locked = telemetry.targetIndex;
+
+          for (const target of targets) {
+            const box = target.box;
+            if (!box) continue;
+            const left = cx + box.left;
+            const top = cy + box.top;
+            const w = box.right - box.left;
+            const h = box.bottom - box.top;
+            if (!(w > 1 && h > 1)) continue;
+            const isLocked = locked === target.index;
+            const stroke = !target.visible
+              ? "rgba(255, 176, 32, 0.85)"
+              : target.enemy
+                ? "rgba(255, 82, 98, 0.95)"
+                : "rgba(96, 210, 255, 0.85)";
+            const lw = isLocked ? 2.4 : 1.4;
+
+            ctx.save();
+            ctx.lineWidth = lw;
+            ctx.strokeStyle = stroke;
+            ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+            ctx.shadowBlur = 2;
+            // Body box, corners only: less visual noise over the scene.
+            const corner = Math.max(5, Math.min(w, h) * 0.22);
+            ctx.beginPath();
+            // top-left
+            ctx.moveTo(left, top + corner);
+            ctx.lineTo(left, top);
+            ctx.lineTo(left + corner, top);
+            // top-right
+            ctx.moveTo(left + w - corner, top);
+            ctx.lineTo(left + w, top);
+            ctx.lineTo(left + w, top + corner);
+            // bottom-right
+            ctx.moveTo(left + w, top + h - corner);
+            ctx.lineTo(left + w, top + h);
+            ctx.lineTo(left + w - corner, top + h);
+            // bottom-left
+            ctx.moveTo(left + corner, top + h);
+            ctx.lineTo(left, top + h);
+            ctx.lineTo(left, top + h - corner);
+            ctx.stroke();
+
+            // Thin side rails connect the corners so the full height reads.
+            ctx.globalAlpha = 0.35;
+            ctx.beginPath();
+            ctx.moveTo(left, top + corner);
+            ctx.lineTo(left, top + h - corner);
+            ctx.moveTo(left + w, top + corner);
+            ctx.lineTo(left + w, top + h - corner);
+            ctx.stroke();
+            ctx.restore();
+
+            // Head marker at the aim bone.
+            ctx.save();
+            ctx.strokeStyle = stroke;
+            ctx.fillStyle = stroke;
+            ctx.lineWidth = isLocked ? 2 : 1.2;
+            ctx.beginPath();
+            ctx.arc(cx + target.x, cy + target.y, isLocked ? 4 : 2.6, 0, Math.PI * 2);
+            ctx.stroke();
+            if (isLocked) {
+              ctx.beginPath();
+              ctx.moveTo(cx + target.x - 9, cy + target.y);
+              ctx.lineTo(cx + target.x - 5, cy + target.y);
+              ctx.moveTo(cx + target.x + 5, cy + target.y);
+              ctx.lineTo(cx + target.x + 9, cy + target.y);
+              ctx.moveTo(cx + target.x, cy + target.y - 9);
+              ctx.lineTo(cx + target.x, cy + target.y - 5);
+              ctx.moveTo(cx + target.x, cy + target.y + 5);
+              ctx.lineTo(cx + target.x, cy + target.y + 9);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            // Health pip on the left rail (only when damaged).
+            if (target.visible && target.health > 0 && target.health < 100) {
+              const ratio = Math.max(0, Math.min(1, target.health / 100));
+              const railX = left - 5;
+              ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+              ctx.fillRect(railX - 1, top, 3, h);
+              ctx.fillStyle = "rgba(120, 230, 140, 0.95)";
+              ctx.fillRect(railX - 1, top + h * (1 - ratio), 3, h * ratio);
+            }
+          }
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        if (window.aimforgeOverlay && typeof window.aimforgeOverlay.onTelemetry === "function") {
+          window.aimforgeOverlay.onTelemetry(draw);
+        }
+      })();
+    </script>
+  </body>
+</html>

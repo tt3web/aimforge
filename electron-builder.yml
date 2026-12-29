@@ -1,0 +1,49 @@
+# electron-builder configuration — Windows x64, asar, core binary as extra resource.
+appId: com.aimforge.desktop
+productName: AIMFORGE
+copyright: © 2026 Stefany (stefystars)
+artifactName: AIMFORGE-${version}-${arch}-${target}.${ext}
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/@tauri-apps/**"
+
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+
+extraResources:
+  - from: crates/aimforge-core/target/release/aimforge-core.exe
+    to: core/aimforge-core.exe
+  - from: build/icon.ico
+    to: icon.ico
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+  signAndEditExecutable: false
+
+portable:
+  artifactName: AIMFORGE-${version}-portable.${ext}
+  unicode: true
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AIMFORGE
+  artifactName: AIMFORGE-${version}-setup.${ext}

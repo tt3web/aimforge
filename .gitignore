@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+release/
+crates/*/target/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Scratch and temp
+.tmp/
+tmp/
+_scratch_ort/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
